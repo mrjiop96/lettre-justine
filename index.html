@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une lettre pour toi…</title>
+<!-- Carte du lien (WhatsApp, SMS...) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrjiop96.github.io/lettre-justine/">
+<meta property="og:title" content="Une lettre pour toi…">
+<meta property="og:description" content="Un vieil horloger t'a écrit. Ouvre l'enveloppe.">
+<meta property="og:image" content="https://mrjiop96.github.io/lettre-justine/img/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Un vieil horloger t'a écrit. Ouvre l'enveloppe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/lettre.css?v=3">
+</head>
+<body>
+
+<main id="scene">
+  <p id="consigne">Une lettre est arrivée pour toi…</p>
+
+  <div id="enveloppe" role="button" tabindex="0" aria-label="Ouvrir l'enveloppe">
+    <div class="dos"></div>
+
+    <article id="lettre">
+      <p class="date">À l’atelier, minuit passé</p>
+      <p class="salut">Chère Justine,</p>
+      <p>Mon atelier est fermé depuis bien longtemps. Les horloges se sont tues,
+        la poussière a recouvert les établis… et j'ai caché, derrière leurs rouages,
+        quelque chose qui t'est destiné.</p>
+      <p>Fouille, observe, assemble les indices. Remets le temps en marche,
+        et ce qui est caché sera à toi.</p>
+      <p>Prends ton temps : l'atelier t'attend.</p>
+      <p class="signature">L'Horloger</p>
+      <a id="entrer" class="bouton" href="https://mrjiop96.github.io/atelier-horloger/">Pousser la porte de l'atelier</a>
+      <p class="ps">P.-S. : tiens ton téléphone à l'horizontale, c'est plus beau.</p>
+    </article>
+
+    <div class="devant"></div>
+    <div class="rabat"></div>
+    <div class="cachet" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><use href="#gear"/></svg>
+    </div>
+    <p class="adresse">Pour Justine</p>
+  </div>
+
+  <p id="toucher">Touche l'enveloppe pour briser le cachet</p>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gear" viewBox="-50 -50 100 100">
+    <g fill="currentColor">
+      <rect x="-8" y="-49" width="16" height="22" rx="2"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(45)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(90)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(135)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(180)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(225)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(270)"/>
+      <rect x="-8" y="-49" width="16" height="22" rx="2" transform="rotate(315)"/>
+      <path fill-rule="evenodd" d="M0-36a36 36 0 1 1 0 72a36 36 0 1 1 0-72zM0-12a12 12 0 1 0 0 24a12 12 0 1 0 0-24z"/>
+    </g>
+  </symbol>
+</svg>
+
+<script src="js/lettre.js?v=2"></script>
+</body>
+</html>

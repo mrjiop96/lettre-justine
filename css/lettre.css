@@ -1,0 +1,155 @@
+:root {
+  --nuit: #140d08;
+  --laiton: #d9b45a;
+  --laiton-sombre: #8a6a2b;
+  --papier: #f1e4c6;
+  --encre: #2b1d12;
+  --rouge: #a8322d;
+  --texte: #ecdcb8;
+  --l: min(88vw, 520px, calc(62vh * 1.6));   /* largeur de l'enveloppe */
+}
+* { box-sizing: border-box; }
+body { -webkit-user-select: none; user-select: none; cursor: default; -webkit-tap-highlight-color: transparent; }
+body:not(.casse), body:not(.casse) * { cursor: pointer; }
+html, body { height: 100%; margin: 0; }
+body {
+  color: var(--texte);
+  font-family: "Crimson Pro", "Palatino Linotype", Georgia, serif;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(217,180,90,.16), transparent 60%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.7)),
+    var(--nuit);
+  overflow: hidden;
+}
+
+#scene {
+  height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4vh; padding: 3vh 0;
+}
+#consigne, #toucher {
+  margin: 0; text-align: center;
+  font-family: "IM Fell English", Georgia, serif; font-style: italic;
+  color: var(--laiton); font-size: clamp(18px, 3.4vw, 26px);
+  text-shadow: 0 2px 14px rgba(217,180,90,.35);
+  transition: opacity .6s;
+}
+#toucher { font-size: clamp(14px, 2.6vw, 18px); color: var(--texte); opacity: .75; animation: souffle 2.4s ease-in-out infinite; }
+@keyframes souffle { 50% { opacity: .35; } }
+.casse #consigne, .casse #toucher { opacity: 0; animation: none; pointer-events: none; }
+
+/* ---------- enveloppe ---------- */
+#enveloppe {
+  position: relative; width: var(--l); height: calc(var(--l) / 1.6);
+  cursor: pointer; perspective: 1400px;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+#enveloppe { animation: flotte 4s ease-in-out infinite; }
+.casse #enveloppe { animation: none; cursor: default; }
+@keyframes flotte { 50% { translate: 0 -6px; } }
+
+.dos, .devant, .rabat {
+  position: absolute; left: 0; width: 100%;
+  background:
+    repeating-linear-gradient(35deg, rgba(120,80,30,.035) 0 2px, transparent 2px 6px),
+    linear-gradient(160deg, #e9d6ab, #d4bb86);
+  transition: transform .9s ease, opacity .8s ease;
+}
+.dos { top: 0; height: 100%; border-radius: 6px; z-index: 1; box-shadow: 0 24px 50px rgba(0,0,0,.6); filter: brightness(.8); }
+.devant {
+  bottom: 0; height: 100%; z-index: 3; border-radius: 0 0 6px 6px;
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 -2px 3px rgba(0,0,0,.25));
+  background:
+    repeating-linear-gradient(35deg, rgba(120,80,30,.035) 0 2px, transparent 2px 6px),
+    linear-gradient(170deg, #efdcb2, #d9c08c);
+}
+.rabat {
+  top: 0; height: 62%; z-index: 4;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  background:
+    repeating-linear-gradient(35deg, rgba(120,80,30,.035) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, #f3e2bb, #d6bd88);
+  transition: transform .9s ease, z-index 0s .45s;
+}
+.ouvert .rabat { transform: rotateX(180deg); z-index: 0; filter: brightness(.75); }
+
+.adresse {
+  position: absolute; z-index: 4; right: 8%; bottom: 10%; margin: 0;
+  font-family: "IM Fell English", Georgia, serif; font-style: italic;
+  font-size: calc(var(--l) * .055); color: var(--encre); opacity: .85;
+  transition: opacity .5s;
+}
+.ouvert .adresse { opacity: 0; }
+
+/* cachet de cire */
+.cachet {
+  position: absolute; z-index: 5; left: 50%; top: 62%;
+  width: calc(var(--l) * .17); aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 48% 52% 50% 46% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 35% 30%, #d4524a, var(--rouge) 45%, #6e1a17);
+  box-shadow: 0 3px 8px rgba(0,0,0,.5), inset 0 -3px 6px rgba(0,0,0,.35), inset 0 2px 4px rgba(255,180,160,.3);
+  display: grid; place-items: center; color: #7d211d;
+  transition: transform .45s ease-in, opacity .45s ease-in;
+}
+.cachet svg { width: 62%; filter: drop-shadow(0 1px 0 rgba(255,170,150,.45)); }
+.casse .cachet { transform: scale(1.3) rotate(25deg); opacity: 0; }
+
+/* ---------- lettre ---------- */
+#lettre {
+  position: absolute; z-index: 2; left: 5%; right: 5%; top: 6%; height: 88%;
+  overflow: hidden;
+  padding: calc(var(--l) * .05) calc(var(--l) * .06);
+  color: var(--encre); font-size: calc(var(--l) * .034); line-height: 1.45;
+  background:
+    radial-gradient(ellipse at center, transparent 60%, rgba(120,80,30,.18)),
+    repeating-linear-gradient(0deg, rgba(120,80,30,.03) 0 1px, transparent 1px 4px),
+    var(--papier);
+  border-radius: 3px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  transition: transform 1s ease .5s;
+}
+.ouvert #lettre { transform: translateY(-58%); }
+
+/* lettre sortie, en grand devant */
+.lue #enveloppe > :not(#lettre) { transform: translateY(70vh); opacity: 0; pointer-events: none; }
+.lue #consigne, .lue #toucher { visibility: hidden; }
+.lue #lettre {
+  position: fixed; z-index: 10; left: 50%; top: 50%; right: auto; height: auto;
+  width: min(92vw, 600px); max-height: 92vh; overflow-y: auto;
+  padding: clamp(16px, min(5vw, 6vh), 44px) clamp(22px, 6vw, 52px);
+  font-size: clamp(14px, min(2.4vw, 4.2vh), 21px);
+  scrollbar-width: thin; scrollbar-color: var(--laiton-sombre) transparent;
+  transform: translate(-50%, -50%);
+  transition: none;
+  animation: deplie .8s ease both;
+  box-shadow: 0 30px 80px rgba(0,0,0,.7);
+}
+@keyframes deplie {
+  from { transform: translate(-50%, -62%) scale(.75); opacity: .6; }
+  to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+#lettre p { margin: 0 0 .8em; }
+.date { text-align: right; font-style: italic; opacity: .7; font-size: .9em; }
+.salut, .signature { font-family: "IM Fell English", Georgia, serif; font-size: 1.35em; }
+.signature { text-align: right; font-style: italic; margin-top: 1em !important; }
+.ps { font-size: .82em; font-style: italic; opacity: .7; margin-top: 1.2em !important; }
+
+/* bouton : caché tant que la lettre n'est pas lue */
+.bouton {
+  display: block; width: fit-content; margin: 1.2em auto 0;
+  padding: 12px 26px; border-radius: 4px; text-decoration: none;
+  font-size: 1em; letter-spacing: .05em; color: var(--nuit);
+  border: 1px solid #f0d48a;
+  background: linear-gradient(180deg, #f0d48a, var(--laiton) 55%, var(--laiton-sombre));
+  box-shadow: 0 4px 14px rgba(138,106,43,.5);
+  visibility: hidden;
+}
+.lue .bouton { visibility: visible; }
+.bouton:hover { filter: brightness(1.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
